@@ -2,6 +2,7 @@ import { ProductModel } from "configcat-publicapi-node-client";
 import * as vscode from "vscode";
 import { AuthenticationProvider } from "../authentication/authentication-provider";
 import { WorkspaceConfigurationProvider } from "../configuration/workspace-configuration-provider";
+import { DoubleClickDetector } from "../double-click-detector";
 import { handleError } from "../error-handler";
 import { ConfigInput } from "../inputs/config-input";
 import { ProductInput } from "../inputs/product-input";
@@ -23,6 +24,7 @@ export class ConfigProvider implements vscode.TreeDataProvider<Resource> {
 
   treeView: vscode.TreeView<Resource | undefined> | null = null;
   selectedConfig: string | null = null;
+  private readonly doubleClickDetector = new DoubleClickDetector();
 
   private readonly _onDidChangeTreeData: vscode.EventEmitter<void> = new vscode.EventEmitter<void>();
   readonly onDidChangeTreeData: vscode.Event<void> = this._onDidChangeTreeData.event;
@@ -334,6 +336,12 @@ export class ConfigProvider implements vscode.TreeDataProvider<Resource> {
       async (resource: Resource) => {
         await this.connectConfigCommand(resource);
       }));
+    this.context.subscriptions.push(vscode.commands.registerCommand(Resource.configClickCommand,
+      async (resource: Resource) => {
+        if (this.doubleClickDetector.isDoubleClick(resource.resourceId)) {
+          await this.connectConfigCommand(resource);
+        }
+      }));
     this.context.subscriptions.push(this.context.secrets.onDidChange(e => {
       if (e.key === AuthenticationProvider.secretKey) {
         this.refresh();
@@ -350,6 +358,8 @@ export class ConfigProvider implements vscode.TreeDataProvider<Resource> {
 }
 
 class Resource extends vscode.TreeItem {
+  static readonly configClickCommand = "configcat.configs.click";
+
   constructor(
     public resourceId: string,
     public parentResourceId: string,
@@ -361,5 +371,8 @@ class Resource extends vscode.TreeItem {
     super(label, collapsibleState);
     this.tooltip = tooltip;
     this.contextValue = resourceType;
+    if (resourceType === ResourceType.Config) {
+      this.command = { command: Resource.configClickCommand, title: "", arguments: [this] };
+    }
   }
 }

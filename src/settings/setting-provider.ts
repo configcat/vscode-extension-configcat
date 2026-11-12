@@ -3,6 +3,7 @@ import * as vscode from "vscode";
 import { AuthenticationProvider } from "../authentication/authentication-provider";
 import { ConfigCatWorkspaceConfiguration } from "../configuration/workspace-configuration";
 import { WorkspaceConfigurationProvider } from "../configuration/workspace-configuration-provider";
+import { DoubleClickDetector } from "../double-click-detector";
 import { handleError } from "../error-handler";
 import { EnvironmentInput } from "../inputs/environment-input";
 import { SettingSearchInput } from "../inputs/setting-search-input";
@@ -14,6 +15,7 @@ export class SettingProvider implements vscode.TreeDataProvider<Resource> {
 
   treeView: vscode.TreeView<Resource | undefined> | null = null;
   selectedSetting: string | null = null;
+  private readonly doubleClickDetector = new DoubleClickDetector();
 
   constructor(private readonly context: vscode.ExtensionContext,
     private readonly authenticationProvider: AuthenticationProvider,
@@ -363,6 +365,15 @@ export class SettingProvider implements vscode.TreeDataProvider<Resource> {
       (resource: Resource) => this.findUsageCommand(resource)));
     this.context.subscriptions.push(vscode.commands.registerCommand("configcat.settings.values",
       (resource: Resource) => this.openSettingPanelCommand(resource)));
+    // this.context.subscriptions.push(vscode.commands.registerCommand(Resource.settingClickCommand,
+    //   async (resource: Resource) => {
+    //     if (this.doubleClickDetector.isDoubleClick(resource.resourceId)) {
+    //       await this.openSettingPanelCommand(resource);
+    //     }
+    //   }));
+    //Test the single click behavior for opening the setting panel and the workbench.list.openMode setting
+    this.context.subscriptions.push(vscode.commands.registerCommand(Resource.settingClickCommand,
+      (resource: Resource) => this.openSettingPanelCommand(resource)));
     this.context.subscriptions.push(vscode.commands.registerCommand("configcat.settings.add",
       async () => this.openCreatePanelCommand()));
     this.context.subscriptions.push(vscode.commands.registerCommand("configcat.settings.search",
@@ -388,6 +399,8 @@ export class SettingProvider implements vscode.TreeDataProvider<Resource> {
 }
 
 class Resource extends vscode.TreeItem {
+  static readonly settingClickCommand = "configcat.settings.click";
+
   constructor(
     public resourceId: string,
     public readonly key: string,
@@ -399,5 +412,6 @@ class Resource extends vscode.TreeItem {
     this.description = name;
     this.tooltip = hint;
     this.contextValue = "Setting";
+    this.command = { command: Resource.settingClickCommand, title: "", arguments: [this] };
   }
 }
