@@ -16,8 +16,14 @@ jobs:
     - run: npm install
     - run: cd ./webpanel && npm install
     - run: npm run package
-    - name: Publish
+    - name: Publish to Visual Studio Marketplace
       if: startsWith(github.ref, 'refs/tags')
-      run: npm run deploy
-      env:
-        VSCE_PAT: ${{ secrets.VSCE_PAT }}
+      uses: HaaLeo/publish-vscode-extension@v2
+      with:
+        pat: ${{ secrets.VSCE_PAT }}
+        registryUrl: https://marketplace.visualstudio.com
+    - name: Publish to Open VSX Registry
+      if: startsWith(github.ref, 'refs/tags')
+      uses: HaaLeo/publish-vscode-extension@v2
+      with:
+        pat: ${{ secrets.OPEN_VSX_TOKEN }}
