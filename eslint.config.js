@@ -41,6 +41,7 @@ module.exports = tseslint.config(
       "@typescript-eslint/no-confusing-void-expression": "off",
       "@typescript-eslint/no-extraneous-class": "off", //TODO - do it
       "@typescript-eslint/no-non-null-assertion": "off", // Sometimes we just know it.
+      "@typescript-eslint/no-unsafe-class-instance-assignment": "off", // Configuration APIs accept structural object literals.
       // This rule would be useful but produces too many false positives when `noUncheckedIndexedAccess`
       // is disabled. However, enabling that would cause a lot of other false positives.
       // So we turn this lint rule off until `noUncheckedIndexedAccess` is improved.
