@@ -212,7 +212,9 @@ export class SettingProvider implements vscode.TreeDataProvider<Resource> {
     const settingsService = this.publicApiService.createSettingsService(authenticationConfiguration, workspaceConfiguration.publicApiBaseUrl);
     let settings: SettingModel[];
     await settingsService.getSettings(workspaceConfiguration.configId)
-      .then(settings => settings.data)
+      .then(results => {
+        settings = results.data;
+      })
       .catch((error: unknown) => {
         void handleError("Could not load Settings.", error as Error, this.authenticationProvider);
         console.log(error);
