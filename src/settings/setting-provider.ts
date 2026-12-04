@@ -254,7 +254,7 @@ export class SettingProvider implements vscode.TreeDataProvider<Resource> {
       return;
     }
     this.selectSettingInTreeView(resource);
-    vscode.commands.executeCommand("search.action.openNewEditor", { query: resource.label });
+    vscode.commands.executeCommand("search.action.openNewEditor", { query: resource.name });
   }
 
   async openSettingPanelCommand(resource: Resource) {
