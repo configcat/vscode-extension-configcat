@@ -212,7 +212,9 @@ export class SettingProvider implements vscode.TreeDataProvider<Resource> {
     const settingsService = this.publicApiService.createSettingsService(authenticationConfiguration, workspaceConfiguration.publicApiBaseUrl);
     let settings: SettingModel[];
     await settingsService.getSettings(workspaceConfiguration.configId)
-      .then(settings => settings.data)
+      .then(results => {
+        settings = results.data;
+      })
       .catch((error: unknown) => {
         void handleError("Could not load Settings.", error as Error, this.authenticationProvider);
         console.log(error);
@@ -252,7 +254,7 @@ export class SettingProvider implements vscode.TreeDataProvider<Resource> {
       return;
     }
     this.selectSettingInTreeView(resource);
-    vscode.commands.executeCommand("search.action.openNewEditor", { query: resource.label });
+    vscode.commands.executeCommand("search.action.openNewEditor", { query: resource.name });
   }
 
   async openSettingPanelCommand(resource: Resource) {
