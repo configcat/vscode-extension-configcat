@@ -27,6 +27,11 @@ ConfigCat is a hosted feature flag service: https://configcat.com. Manage featur
 1. Click on the `Install` button.
 1. Configure extension (see below)
 
+### Install from Open VSX Registry
+1. In the Open VSX Registry, open the [ConfigCat Feature Flags Extension](https://open-vsx.org/extension/configcat/configcat-feature-flags).
+1. Click on the `Install` button.
+1. Configure extension (see below)
+
 ### Install within Visual Studio Code
 1. In Visual Studio Code, open the Extensions page, and search for ConfigCat Feature Flags.
 1. Click on the `Install` button.
@@ -39,14 +44,16 @@ ConfigCat is a hosted feature flag service: https://configcat.com. Manage featur
 1. Authenticate ConfigCat in Visual Studio Code by
     - clicking on the ConfigCat Feature Flags icon on the Activity Bar and clicking on any of the `Authenticate` buttons.
     - or running the `ConfigCat - Log In` command from the Command Palette.
+1. Copy your ConfigCat Public API credentials to the inputs.
+1. Click **Authorize**.
 
 <img src="resources/help/auth.gif" alt="Installation of ConfigCat Feature Flags Visual Studio Code Extension" width="100%"/>  
 
 
 ### Advanced
 This section is for you if you use a  `dedicated hosted`/[on-premise](https://configcat.com/on-premise/) ConfigCat instance. In that case, you can specify your custom ConfigCat URLs  in Visual Studio Code. You can do that by executing the `Preferences: Open Workspace Settings` command from the Command Palette and searching for `Extensions/ConfigCat` or clicking the manage button on the ConfigCat Feature Flags extension's page. Important settings:
-   - `Public Api Base URL`: the base URL for the ConfigCat Public Management API. Defaults to: https://api.configcat.com.
-   - `Dashboard Base URL`: the base URL for ConfigCat Dashboard. Defaults to: https://app.configcat.com.
+- `Public Api Base URL`: the base URL for the ConfigCat Public Management API. Defaults to: https://api.configcat.com.
+- `Dashboard Base URL`: the base URL for ConfigCat Dashboard. Defaults to: https://app.configcat.com.
 
 ## Usage of ConfigCat Feature Flags Views
 The ConfigCat Feature Flags Views can be opened by clicking the ConfigCat Feature Flags icon on the Visual Studio Code's Activity Bar. There are three different views.
@@ -69,6 +76,7 @@ After you successfully connect your ConfigCat Config to your Visual Studio Code 
 - Add Targeting or Percentage Rules from Visual Studio Code.
 - View or Update your Feature Flag's value.
 - View the connected Config's Feature Flags.
+- Search Feature Flags by name or key in the connected Config.
 - Create new Feature Flags.
 - Copy a Feature Flag's key to the clipboard.
 - Find your Feature Flag's usages in your code.
